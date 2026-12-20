@@ -144,6 +144,17 @@ section{position:relative;padding:68px 0}
 .tape.on{border-color:var(--gold);background:#fffaf0}
 .empty{text-align:center;color:var(--mute);padding:36px 10px}
 /* ring box */
+.tw{position:relative}
+.del{position:absolute;top:8px;left:8px;z-index:2;min-height:34px;padding:4px 12px;border-radius:10px;border:0;background:#7a1f2b;color:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.closed{text-align:center;padding:26px 10px}
+.closed b{display:block;font-family:"Frank Ruhl Libre";font-size:24px;color:var(--gold-d)}
+.closed span{color:var(--mute)}
+.admin{max-width:620px;margin:22px auto 0;background:#fff;border:2px dashed var(--gold);border-radius:18px;padding:16px;text-align:start}
+.admin h3{font-size:20px;margin-bottom:8px}
+.admin .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.admin input{flex:1 1 180px;font-size:16px;min-height:46px;border:1px solid var(--gold-l);border-radius:12px;padding:10px 12px}
+.admin .btn{min-height:46px;padding:10px 18px;font-size:16px}
+.admin .st{font-weight:800;margin-top:10px}
 .rb-wrap{display:grid;justify-items:center;margin-top:90px}
 .rbox{position:relative;width:min(70vw,250px);aspect-ratio:1/1.05;border:0;background:none;padding:0;cursor:pointer;perspective:900px}
 .rbox .base{position:absolute;left:0;right:0;bottom:0;height:52%;border-radius:16px 16px 22px 22px;background:linear-gradient(180deg,#8e2a37,#5e1520 70%,#4a0f19);box-shadow:0 26px 40px rgba(74,15,25,.35),inset 0 2px 0 rgba(255,255,255,.18);z-index:1}
@@ -378,8 +389,26 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
     <span class="kicker">קיר הברכות</span>
     <h2 class="h2">ברכה <span class="gold">בקול שלכם</span></h2>
     <p class="lead">כותבים שם, לוחצים על המיקרופון ומקליטים ברכה של עד דקה. כל הברכות מופיעות כאן, ולחיצה על ברכה משמיעה אותה.</p>
+    <div class="admin" id="admin" hidden>
+      <h3>🔐 ניהול קיר הברכות</h3>
+      <div class="row" id="adminLogin">
+        <input type="password" id="adminPin" autocomplete="current-password" placeholder="הקוד הסודי">
+        <button type="button" class="btn btn-gold" id="adminIn">כניסה</button>
+      </div>
+      <div id="adminTools" hidden>
+        <div class="row">
+          <button type="button" class="btn btn-gold" id="recToggle">סגירת ההקלטה</button>
+          <button type="button" class="btn btn-line" id="adminOut">יציאה</button>
+        </div>
+        <div class="st" id="adminState"></div>
+        <div style="color:var(--mute);font-size:14px;margin-top:6px">ליד כל ברכה בקיר מופיע עכשיו כפתור "מחיקה".</div>
+      </div>
+      <div class="msg" id="adminMsg" role="status" aria-live="polite"></div>
+    </div>
     <div class="vb-grid">
       <form class="rec" id="recForm" novalidate>
+        <div class="closed" id="recClosed" hidden><b>ההקלטה נסגרה</b><span>תודה לכל מי שבירך! אפשר להמשיך לשמוע את הברכות בקיר.</span></div>
+        <div id="recOpen">
         <h3 class="gold">מקליטים ברכה</h3>
         <label for="vbName">השם שלכם</label>
         <input type="text" id="vbName" maxlength="40" autocomplete="name" placeholder="למשל: סבא וסבתא, או יוסי מהישיבה">
@@ -394,6 +423,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
           <button type="submit" class="btn btn-gold" id="vbSend">📣 שליחה לקיר</button>
         </div>
         <div class="msg" id="vbMsg" role="status" aria-live="polite"></div>
+        </div>
       </form>
       <div class="wall">
         <div class="wall-head"><b>הברכות של המשפחה והחברים</b><span id="wallCount"></span></div>
@@ -681,6 +711,7 @@ $("recForm").addEventListener("submit", async e => {
   if (/(https?:\/\/|www\.|<)/i.test(name)){ say("אי אפשר לכתוב קישורים או קוד בשם.", false); return; }
   if (!blob){ say("צריך קודם להקליט ברכה.", false); return; }
   if (!SB){ say("קיר הברכות עוד לא מחובר. נסו שוב בקרוב.", false); return; }
+  if (!recOpen){ say("ההקלטה נסגרה.", false); return; }
   if (Date.now() - pageAt < 4000){ say("רק רגע… נסו שוב בעוד כמה שניות.", false); return; }
   let last = 0; try { last = +localStorage.getItem("vort-voice-last") || 0; } catch(_){}
   if (Date.now() - last < 120000){ say("אפשר לשלוח ברכה נוספת בעוד שתי דקות.", false); return; }
@@ -688,7 +719,7 @@ $("recForm").addEventListener("submit", async e => {
   try {
     const path = uuid() + "." + (EXT[blobType] || "webm");
     const up = await fetch(`${SB.url}/storage/v1/object/blessings/${path}`, { method: "POST", headers: sbHead({ "Content-Type": blobType, "x-upsert": "false", "cache-control": "31536000" }), body: blob });
-    if (!up.ok) throw new Error("upload " + up.status);
+    if (!up.ok){ await loadSettings(); throw new Error("upload " + up.status); }
     const ins = await fetch(`${SB.url}/rest/v1/voice_blessings`, { method: "POST", headers: sbHead({ "Content-Type": "application/json", Prefer: "return=minimal" }), body: JSON.stringify({ name, path, mime: blobType, duration: Math.max(1, Math.min(secs, 75)) }) });
     if (!ins.ok) throw new Error("insert " + ins.status);
     try { localStorage.setItem("vort-voice-last", Date.now()); } catch(_){}
@@ -707,13 +738,14 @@ function markPlaying(id){
   playingId = id;
   document.querySelectorAll(".tape").forEach(t => { const on = t.dataset.id === id; t.classList.toggle("on", on); t.querySelector(".pl").textContent = on ? "❚❚" : "▶"; if (!on) t.querySelector(".pr").style.width = "0"; });
 }
-let rows = [];
+let rows = [], forceRender = false, adminPin = "", recOpen = true;
 function renderWall(){
   const box = $("tapes");
   $("wallCount").textContent = rows.length ? rows.length + " ברכות" : "";
   if (!rows.length){ box.innerHTML = '<div class="empty">עוד אין ברכות. מי יהיה הראשון להקליט? 🎙️</div>'; return; }
   const have = new Set([...box.querySelectorAll(".tape")].map(t => t.dataset.id));
-  if (rows.length === have.size && rows.every(r => have.has(r.id))) return;
+  if (!forceRender && rows.length === have.size && rows.every(r => have.has(r.id))) return;
+  forceRender = false;
   box.innerHTML = "";
   for (const r of rows){
     const b = document.createElement("button"); b.type = "button"; b.className = "tape"; b.dataset.id = r.id;
@@ -727,10 +759,13 @@ function renderWall(){
     tx.append(nm, mt); b.append(pl, tx, pr);
     b.setAttribute("aria-label", "השמעת הברכה של " + r.name);
     if (r.id === playingId) b.classList.add("on");
-    box.append(b);
+    const w = document.createElement("div"); w.className = "tw"; w.append(b);
+    if (adminPin){ const d = document.createElement("button"); d.type = "button"; d.className = "del"; d.dataset.id = r.id; d.textContent = "🗑 מחיקה"; d.setAttribute("aria-label", "מחיקת הברכה של " + r.name); w.append(d); }
+    box.append(w);
   }
 }
 $("tapes").addEventListener("click", e => {
+  const d = e.target.closest(".del"); if (d){ delBlessing(d.dataset.id); return; }
   const b = e.target.closest(".tape"); if (!b || !SB) return;
   const r = rows.find(x => x.id === b.dataset.id); if (!r) return;
   if (playingId === r.id){ if (player.paused){ player.play().catch(()=>{}); b.querySelector(".pl").textContent = "❚❚"; } else { player.pause(); b.querySelector(".pl").textContent = "▶"; } return; }
@@ -752,8 +787,60 @@ async function loadWall(){
   } catch(e){ if (!rows.length) $("tapes").innerHTML = '<div class="empty">לא הצלחנו לטעון את הברכות. ננסה שוב בעוד רגע…</div>'; }
   loadingWall = false;
 }
+/* settings: is recording open? (enforced by the server too) */
+function applyRecOpen(){
+  $("recClosed").hidden = recOpen; $("recOpen").hidden = !recOpen;
+  if (!recOpen) stopRec();
+  if (adminPin){ $("recToggle").textContent = recOpen ? "סגירת ההקלטה" : "פתיחת ההקלטה"; $("adminState").textContent = recOpen ? "ההקלטה פתוחה: אפשר להקליט ברכות חדשות." : "ההקלטה סגורה: אי אפשר להקליט ברכות חדשות."; }
+}
+async function loadSettings(){
+  if (!SB) return;
+  try { const r = await fetch(`${SB.url}/rest/v1/site_settings?select=recording_open&id=eq.1`, { headers: sbHead() });
+        if (r.ok){ const j = await r.json(); if (j[0] && typeof j[0].recording_open === "boolean"){ recOpen = j[0].recording_open; applyRecOpen(); } } } catch(_){}
+}
+/* admin mode: open the page with #admin at the end of the address */
+const rpc = (fn, body) => fetch(`${SB.url}/rest/v1/rpc/${fn}`, { method: "POST", headers: sbHead({ "Content-Type": "application/json" }), body: JSON.stringify(body) });
+const aSay = (t, ok) => { $("adminMsg").textContent = t; $("adminMsg").className = "msg " + (t ? (ok ? "ok" : "err") : ""); };
+function setAdmin(pin){
+  adminPin = pin;
+  try { pin ? sessionStorage.setItem("vort-admin", pin) : sessionStorage.removeItem("vort-admin"); } catch(_){}
+  $("adminLogin").hidden = !!pin; $("adminTools").hidden = !pin;
+  forceRender = true; renderWall(); applyRecOpen();
+}
+async function adminLogin(pin){
+  if (!SB) return;
+  try { const r = await rpc("admin_login", { pin }); const ok = r.ok && (await r.json()) === true;
+        if (ok){ setAdmin(pin); aSay("", true); } else { setAdmin(""); aSay("הקוד לא נכון.", false); } }
+  catch(_){ aSay("אין חיבור לשרת. נסו שוב.", false); }
+}
+async function delBlessing(id){
+  const r0 = rows.find(x => x.id === id); if (!r0 || !adminPin) return;
+  if (!window.confirm("למחוק את הברכה של " + r0.name + "?")) return;
+  if (playingId === id){ player.pause(); markPlaying(null); }
+  try { const r = await rpc("admin_delete_blessing", { pin: adminPin, bid: id });
+        if (!r.ok) throw new Error(r.status);
+        rows = rows.filter(x => x.id !== id); forceRender = true; renderWall(); aSay("הברכה נמחקה.", true); }
+  catch(_){ aSay("המחיקה לא הצליחה.", false); }
+}
+$("adminIn").addEventListener("click", () => adminLogin($("adminPin").value.trim()));
+$("adminPin").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); adminLogin($("adminPin").value.trim()); } });
+$("adminOut").addEventListener("click", () => { setAdmin(""); $("adminPin").value = ""; aSay("", true); });
+$("recToggle").addEventListener("click", async () => {
+  try { const r = await rpc("admin_set_recording", { pin: adminPin, open: !recOpen });
+        if (!r.ok) throw new Error(r.status);
+        recOpen = (await r.json()) === true; applyRecOpen(); aSay(recOpen ? "ההקלטה נפתחה." : "ההקלטה נסגרה.", true); }
+  catch(_){ aSay("השינוי לא הצליח.", false); }
+});
+function checkAdminHash(){
+  const on = location.hash === "#admin" && !!SB;
+  $("admin").hidden = !on;
+  if (on){ let saved = ""; try { saved = sessionStorage.getItem("vort-admin") || ""; } catch(_){} if (saved && !adminPin) adminLogin(saved); }
+}
+addEventListener("hashchange", checkAdminHash);
+checkAdminHash();
+loadSettings();
 loadWall();
-setInterval(() => { if (!document.hidden) loadWall(); }, 20000);
+setInterval(() => { if (!document.hidden){ loadWall(); loadSettings(); } }, 20000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) loadWall(); });
 
 
