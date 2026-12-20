@@ -131,13 +131,13 @@ section{position:relative;padding:68px 0}
 .tab{flex:none;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--gold);background:var(--ivory);color:var(--gold-d);font-weight:800;cursor:pointer}
 .tab[aria-selected=true]{background:var(--gg);color:#fffaf0;border-color:transparent;text-shadow:0 1px 1px rgba(80,50,10,.4)}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,240px),1fr));gap:24px 16px;padding:18px 4px 8px}
-.pola{background:#fff;padding:10px 10px 0;border-radius:3px;box-shadow:0 14px 28px rgba(90,60,20,.22),0 2px 4px rgba(90,60,20,.18);transform:rotate(var(--r,0deg));transition:transform .3s;cursor:pointer;position:relative;opacity:0;animation:drop .7s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:var(--d,0s);border:0;text-align:center;width:100%}
+.pola{background:#fff;padding:10px 10px 0;border-radius:3px;box-shadow:0 14px 28px rgba(90,60,20,.22),0 2px 4px rgba(90,60,20,.18);transform:rotate(var(--r,0deg));transition:transform .3s;cursor:pointer;position:relative;animation:drop .7s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0s);border:0;text-align:center;width:100%}
 .pola:hover,.pola:focus-visible{transform:rotate(0) scale(1.04);z-index:2}
 .pola::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;translate:-50% 0;background:rgba(230,205,143,.75);rotate:-3deg;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 @keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(calc(var(--r,0deg)*-3))}to{opacity:1;transform:rotate(var(--r,0deg))}}
 .pola{display:block;-webkit-appearance:none;appearance:none;font:inherit;color:inherit}
 .pola .ph{position:relative;display:block;width:100%;height:0;padding-bottom:125%;background:#efe3c8;overflow:hidden}
-.pola img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pola img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
 .pola .cap{display:grid;font-family:"Frank Ruhl Libre",serif;font-weight:700;color:var(--ink);font-size:16px;line-height:1.3;padding:10px 4px 12px;min-height:52px;display:grid;place-items:center}
 #lightbox{position:fixed;inset:0;z-index:60;background:rgba(60,42,15,.82);display:none;place-items:center;padding:20px}
 #lightbox.on{display:grid}
@@ -353,7 +353,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
 <canvas id="confetti" aria-hidden="true"></canvas>
 <audio id="theme" preload="auto" loop></audio>
 
-<script src="config.js"></script>
+<script src="config.js?v=3"></script>
 <script>
 {
 const CFG = Object.assign({
