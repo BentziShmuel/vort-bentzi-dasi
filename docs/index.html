@@ -73,7 +73,7 @@ section{position:relative;padding:68px 0}
 .envelope .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:3;transform-origin:top;transition:transform .8s ease,z-index 0s .4s;background:linear-gradient(180deg,#efdcb2,#e6cf9c);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.15))}
 .seal{position:absolute;z-index:4;left:50%;top:50%;translate:-50% -50%;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,#f6dd9d,#c79a46 45%,#8a6224 85%);box-shadow:0 6px 14px rgba(90,60,15,.45),inset 0 2px 3px rgba(255,255,255,.6),inset 0 -3px 6px rgba(70,45,10,.5);transition:transform .5s,opacity .5s}
-.seal span{font-family:"Frank Ruhl Libre";font-weight:900;color:#fff6dc;font-size:26px;text-shadow:0 1px 2px rgba(70,45,10,.6)}
+.seal span{font-family:"Bellefair","Frank Ruhl Libre",serif;font-weight:400;letter-spacing:.04em;color:#fff6dc;font-size:24px;text-shadow:0 1px 2px rgba(70,45,10,.6)}
 .seal::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed rgba(255,246,220,.7)}
 .addr{position:absolute;z-index:3;left:0;right:0;bottom:5%;font-family:"Frank Ruhl Libre";color:var(--ink);pointer-events:none;transition:opacity .4s}
 .addr small{display:block;color:var(--mute);font-family:"Assistant";font-size:14px;font-weight:600}
@@ -108,7 +108,7 @@ section{position:relative;padding:68px 0}
 .rbox .lid .out{background:linear-gradient(180deg,#a3394a,#6e1a27);box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
 .rbox .lid .out::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--gg);border-radius:4px}
 .rbox .lid .in{transform:rotateX(180deg);background:radial-gradient(ellipse at 50% 60%,#fffdf6,#efe2c4);border:3px solid #c99a45}
-.rbox .lid .in::after{content:"ב · ד";position:absolute;inset:0;display:grid;place-items:center;font-family:"Frank Ruhl Libre";font-weight:900;color:var(--gold);font-size:22px;transform:none}
+.rbox .lid .in::after{content:"D&S";direction:ltr;position:absolute;inset:0;display:grid;place-items:center;font-family:"Bellefair","Frank Ruhl Libre",serif;font-weight:400;letter-spacing:.06em;color:var(--gold-d);font-size:26px;transform:none}
 .rbox .gem{position:absolute;left:50%;bottom:24%;width:46%;translate:-50% 0;z-index:2;transition:transform 1s .45s cubic-bezier(.3,1.5,.5,1),opacity .6s .45s;opacity:0;transform:translateY(30%) scale(.7)}
 .rbox.open .lid{transform:rotateX(-172deg)}
 .rbox.open .gem{opacity:1;transform:translateY(-18%) scale(1)}
@@ -245,7 +245,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
       <span class="letter"><b class="gold">ווארט</b></span>
       <span class="front"></span>
       <span class="flap"></span>
-      <span class="seal"><span>ב·ד</span></span>
+      <span class="seal"><span dir="ltr">D&amp;S</span></span>
       <span class="addr"><b><small style="display:inline;font-size:15px">לכבוד </small>דסי בקר</b></span>
     </button>
     <div class="env-hint">
