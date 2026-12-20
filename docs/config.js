@@ -32,8 +32,7 @@ window.VORT_CONFIG = {
       { src: "photos/family-6.jpg", caption: "סלפי משפחתי" },
       { src: "photos/family-7.jpg", caption: "כולם בפריים" },
       { src: "photos/family-1.jpg", caption: "רגע משפחתי של ברכה" },
-      { src: "photos/family-2.jpg", caption: "ערב משפחתי" },
-      { src: "photos/family-3.jpg", caption: "הצוות הצעיר של ההפקה" }
+      { src: "photos/family-2.jpg", caption: "ערב משפחתי" }
     ]
   }
 };
