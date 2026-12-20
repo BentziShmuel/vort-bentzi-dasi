@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ווארט – בנצי ודסי | הפרק הגדול</title>
-<meta name="claude:search" content="הזמנה אישית בעברית בסגנון פרק טלוויזיה חגיגי, בצבעי שמנת וזהב: פס קול, קיר ברכות מוקלטות, שעון ספירה לאחור, גלריית תמונות פולארויד ומיקום האירוע. מותאם לטלפון נייד, עם אנימציות וקונפטי. דומה להזמנה דיגיטלית או לכרטיס הזמנה מונפש.">
+<meta name="claude:search" content="הזמנה אישית בעברית בסגנון פרק טלוויזיה חגיגי, בצבעי שמנת וזהב: מעטפה שנפתחת בלחיצה, פס קול, שעון ספירה לאחור, גלריית תמונות פולארויד ומיקום האירוע. מותאם לטלפון נייד, עם אנימציות וקונפטי. דומה להזמנה דיגיטלית או לכרטיס הזמנה מונפש.">
 <meta name="description" content="הזמנה למשפחה ולחברים · ערב הצעת הנישואין של בנצי ודסי · 23.12.2026 · 20:00">
 <meta name="theme-color" content="#f4ead6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -279,9 +279,28 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
 }
 </style>
 </head>
-<body>
+<body class="sealed">
 
 <div class="bg" aria-hidden="true"><div class="ray"></div><div class="swirl a"></div><div class="swirl b"></div><canvas id="glitter"></canvas></div>
+
+<!-- ======= the envelope ======= -->
+<div id="env" role="dialog" aria-label="מעטפת הזמנה">
+  <div>
+    <div class="env-top">✦ הזמנה אישית לערב מיוחד ✦</div>
+    <button class="envelope" id="envBtn" aria-label="לפתיחת המעטפה">
+      <span class="back"></span>
+      <span class="letter"><b class="gold">ווארט</b></span>
+      <span class="front"></span>
+      <span class="flap"></span>
+      <span class="seal"><span dir="ltr">D&amp;S</span></span>
+      <span class="addr"><b>לפתיחת המעטפה</b></span>
+    </button>
+    <div class="env-hint">
+      <div>מומלץ להגביר את הצליל 🎵</div>
+      <button class="btn btn-gold pulse" id="openBtn">לפתיחת ההזמנה</button>
+    </div>
+  </div>
+</div>
 
 <button id="mute" aria-label="השתקת המוזיקה">🔊</button>
 
@@ -305,7 +324,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
       <span class="chip">בית משפחת דומב האלופים</span>
       <span class="chip">💍 <b>ערב הצעת נישואין</b></span>
     </div>
-    <div class="reveal" style="transition-delay:.85s;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn btn-gold" id="heroPlay">🎵 להפעלת שיר הפתיחה</button><a class="btn btn-line" href="#wall">🎙️ להקליט ברכה</a></div>
+    <div class="reveal" style="transition-delay:.85s;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-gold" href="#countdown">כמה זמן נשאר?</a><a class="btn btn-line" href="#wall">🎙️ להקליט ברכה</a></div>
   </div>
 </header>
 
@@ -518,30 +537,17 @@ au.addEventListener("timeupdate", () => { if (au.duration) $("prog").style.width
 $("playBtn").addEventListener("click", () => au.paused ? play(false) : au.pause());
 $("mute").addEventListener("click", () => au.paused ? play(false) : au.pause());
 
-/* ---------- no envelope here: the page opens straight away ---------- */
-let opened = true;
-$("mute").classList.add("on");
-requestAnimationFrame(() => { document.querySelectorAll("#top .reveal").forEach(e => e.classList.add("in")); setTimeout(() => confetti(160), 500); });
-$("heroPlay").addEventListener("click", () => au.paused ? play(true) : au.pause());
-au.addEventListener("play", () => $("heroPlay").textContent = "❚❚ עצירת המוזיקה");
-au.addEventListener("pause", () => $("heroPlay").textContent = "🎵 להפעלת שיר הפתיחה");
-/* start the music right away; if the browser blocks sound, start it on the first touch anywhere */
-let autoDone = false;
-const SKIP = "#heroPlay,#mute,#playBtn,#micBtn,#pvPlay,#pvAgain,#vbSend,.tape,input,label";
-function firstTouch(e){
-  if (autoDone) return;
-  if (e && e.target && e.target.closest && e.target.closest(SKIP)) { autoDone = true; unhook(); return; }
-  autoDone = true; unhook();
-  if (au.paused) play(true);
+/* ---------- open the envelope ---------- */
+let opened = false;
+function openEnv(){
+  if (opened) return; opened = true;
+  play(true);
+  $("env").classList.add("open");
+  setTimeout(() => { $("env").classList.add("gone"); document.body.classList.remove("sealed"); $("mute").classList.add("on");
+    document.querySelectorAll("#top .reveal").forEach(e => e.classList.add("in")); confetti(200); }, reduced ? 100 : 1900);
 }
-const EVTS = ["pointerdown", "touchend", "keydown", "click"];
-function unhook(){ EVTS.forEach(t => removeEventListener(t, firstTouch, true)); }
-EVTS.forEach(t => addEventListener(t, firstTouch, { capture: true, passive: true }));
-try {
-  au.volume = 0;
-  const p0 = au.play();
-  if (p0) p0.then(() => { autoDone = true; unhook(); play(true); }).catch(() => {});
-} catch(_){}
+$("envBtn").addEventListener("click", openEnv);
+$("openBtn").addEventListener("click", openEnv);
 
 const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); revObs.unobserve(e.target); } }), {threshold:.15});
 
