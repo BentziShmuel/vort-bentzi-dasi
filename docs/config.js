@@ -7,7 +7,7 @@ window.VORT_CONFIG = {
   gmapsUrl: "",
 
   // קיר הברכות הקוליות (דף המשפחה): כתובת הפרויקט והמפתח הציבורי מ-Supabase
-  supabase: { url: "", key: "" },
+  supabase: { url: "https://zdurvruevozpgkaliygw.supabase.co", key: "sb_publishable_siYDRQhD__muS-vtfxIdoQ_FVhks-jj" },
 
   // פס הקול שמתנגן בפתיחת המעטפה
   music: "theme.mp3",
