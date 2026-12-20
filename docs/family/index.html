@@ -343,7 +343,6 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
       <div class="cell"><div class="num gold" id="cdS">--</div><div class="unit">שניות</div></div>
     </div>
     <p class="cd-note" id="cdNote">לפי שעון ישראל</p>
-    <div class="promos" id="promos"></div>
   </div>
 </section>
 
@@ -551,7 +550,7 @@ $("openBtn").addEventListener("click", openEnv);
 
 const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); revObs.unobserve(e.target); } }), {threshold:.15});
 
-/* ---------- ticker & promos ---------- */
+/* ---------- ticker ---------- */
 const LINES = [
   "אחרי כל הבירורים, הגיע הזמן להפסיק לדבר ולהתחיל להחליט...",
   "המשפחה כבר אישרה. עכשיו נשאר רק לקבל תשובה מהמועמדת.",
@@ -563,12 +562,6 @@ const LINES = [
 ];
 const run = LINES.map(l => `<span>${esc(l)}</span>`).join("");
 $("tickerRun").innerHTML = run + run;
-const PROMOS = [
-  ["בפרק הקודם","אחרי כל הבירורים, הגיע הזמן להפסיק לדבר ולהתחיל להחליט..."],
-  ["מאחורי הקלעים","המשפחה כבר אישרה. עכשיו נשאר רק לקבל תשובה מהמועמדת."],
-  ["השאלה של הערב","האם בנצי יקבל את התשובה שחיכה לה?"]
-];
-$("promos").innerHTML = PROMOS.map(([a,b]) => `<div class="promo reveal"><div class="ep">${a}</div><p>${b}</p></div>`).join("");
 document.querySelectorAll("section .reveal").forEach(e => revObs.observe(e));
 
 /* ---------- countdown ---------- */
