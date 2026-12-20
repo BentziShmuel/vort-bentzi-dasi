@@ -96,6 +96,17 @@ section{position:relative;padding:68px 0}
 .glint{animation:glint 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 .glint.g2{animation-delay:1.3s}
 @keyframes glint{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0)}75%{opacity:1;transform:scale(1) rotate(45deg)}}
+/* how it started */
+.stamp{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
+.stamp div{background:var(--ivory);border:1px solid var(--gold-l);border-radius:16px;padding:10px 20px;box-shadow:0 8px 20px rgba(138,100,36,.12)}
+.stamp b{display:block;font-family:"Frank Ruhl Libre";font-weight:900;font-size:clamp(30px,9vw,44px);line-height:1.1}
+.stamp span{color:var(--mute);font-weight:800;font-size:14px}
+.phone{position:relative;width:min(80vw,330px);margin:28px auto 0;padding:12px;border-radius:44px;background:linear-gradient(160deg,#3a3026,#16120d);box-shadow:0 30px 60px rgba(70,45,15,.35),inset 0 0 0 2px #c99a45}
+.phone::before{content:"";position:absolute;top:20px;left:50%;translate:-50% 0;width:90px;height:20px;border-radius:20px;background:#0c0a08;z-index:2}
+.phone .scr{height:min(68vh,600px);border-radius:32px;overflow-y:auto;overscroll-behavior:contain;background:#fff;scrollbar-width:none}
+.phone .scr::-webkit-scrollbar{display:none}
+.phone img{width:100%;display:block}
+.scroll-hint{color:var(--mute);font-size:14px;margin-top:12px}
 /* ring box */
 .rb-wrap{display:grid;justify-items:center;margin-top:90px}
 .rbox{position:relative;width:min(70vw,250px);aspect-ratio:1/1.05;border:0;background:none;padding:0;cursor:pointer;perspective:900px}
@@ -297,6 +308,21 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
     </div>
     <p class="cd-note" id="cdNote">לפי שעון ישראל</p>
     <div class="promos" id="promos"></div>
+  </div>
+</section>
+
+<!-- ======= HOW IT STARTED ======= -->
+<section id="start" class="center">
+  <div class="wrap">
+    <span class="kicker">בפרק הראשון</span>
+    <h2 class="h2">כך הכל <span class="gold">התחיל</span></h2>
+    <div class="stamp">
+      <div><b class="gold">03:00</b><span>בלילה</span></div>
+      <div><b class="gold">21.4.26</b><span>התאריך</span></div>
+    </div>
+    <p class="lead">הכל התחיל ב־3 בלילה, בתאריך 21.4.26. הודעה אחת קטנה, ומשם... כבר מכירים את ההמשך.</p>
+    <div class="phone"><div class="scr" tabindex="0" aria-label="צילום השיחה הראשונה"><img src="photos/how-it-started.jpg" alt="צילום מסך של השיחה הראשונה, 21.4.26" decoding="async"></div></div>
+    <div class="scroll-hint">אפשר לגלול בתוך הטלפון</div>
   </div>
 </section>
 
