@@ -525,6 +525,23 @@ requestAnimationFrame(() => { document.querySelectorAll("#top .reveal").forEach(
 $("heroPlay").addEventListener("click", () => au.paused ? play(true) : au.pause());
 au.addEventListener("play", () => $("heroPlay").textContent = "❚❚ עצירת המוזיקה");
 au.addEventListener("pause", () => $("heroPlay").textContent = "🎵 להפעלת שיר הפתיחה");
+/* start the music right away; if the browser blocks sound, start it on the first touch anywhere */
+let autoDone = false;
+const SKIP = "#heroPlay,#mute,#playBtn,#micBtn,#pvPlay,#pvAgain,#vbSend,.tape,input,label";
+function firstTouch(e){
+  if (autoDone) return;
+  if (e && e.target && e.target.closest && e.target.closest(SKIP)) { autoDone = true; unhook(); return; }
+  autoDone = true; unhook();
+  if (au.paused) play(true);
+}
+const EVTS = ["pointerdown", "touchend", "keydown", "click"];
+function unhook(){ EVTS.forEach(t => removeEventListener(t, firstTouch, true)); }
+EVTS.forEach(t => addEventListener(t, firstTouch, { capture: true, passive: true }));
+try {
+  au.volume = 0;
+  const p0 = au.play();
+  if (p0) p0.then(() => { autoDone = true; unhook(); play(true); }).catch(() => {});
+} catch(_){}
 
 const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); revObs.unobserve(e.target); } }), {threshold:.15});
 
