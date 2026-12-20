@@ -6,6 +6,9 @@ window.VORT_CONFIG = {
   wazeUrl: "",
   gmapsUrl: "",
 
+  // קיר הברכות הקוליות (דף המשפחה): כתובת הפרויקט והמפתח הציבורי מ-Supabase
+  supabase: { url: "", key: "" },
+
   // פס הקול שמתנגן בפתיחת המעטפה
   music: "theme.mp3",
 
