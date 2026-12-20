@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ווארט – בנצי ודסי | הפרק הגדול</title>
-<meta name="claude:search" content="הזמנה אישית בעברית בסגנון פרק טלוויזיה חגיגי, בצבעי שמנת וזהב: מעטפה שנפתחת בלחיצה, פס קול, שעון ספירה לאחור, גלריית תמונות פולארויד ומיקום האירוע. מותאם לטלפון נייד, עם אנימציות וקונפטי. דומה להזמנה דיגיטלית או לכרטיס הזמנה מונפש.">
-<meta name="description" content="הזמנה למשפחה · ערב הצעת הנישואין של בנצי ודסי · 23.12.2026 · 20:00">
+<meta name="claude:search" content="הזמנה אישית בעברית בסגנון פרק טלוויזיה חגיגי, בצבעי שמנת וזהב: פס קול, קיר ברכות מוקלטות, שעון ספירה לאחור, גלריית תמונות פולארויד ומיקום האירוע. מותאם לטלפון נייד, עם אנימציות וקונפטי. דומה להזמנה דיגיטלית או לכרטיס הזמנה מונפש.">
+<meta name="description" content="הזמנה למשפחה ולחברים · ערב הצעת הנישואין של בנצי ודסי · 23.12.2026 · 20:00">
 <meta name="theme-color" content="#f4ead6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -279,35 +279,16 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
 }
 </style>
 </head>
-<body class="sealed">
+<body>
 
 <div class="bg" aria-hidden="true"><div class="ray"></div><div class="swirl a"></div><div class="swirl b"></div><canvas id="glitter"></canvas></div>
-
-<!-- ======= the envelope ======= -->
-<div id="env" role="dialog" aria-label="מעטפה למשפחה">
-  <div>
-    <div class="env-top">✦ הזמנה אישית לערב מיוחד ✦</div>
-    <button class="envelope" id="envBtn" aria-label="לפתיחת המעטפה">
-      <span class="back"></span>
-      <span class="letter"><b class="gold">ווארט</b></span>
-      <span class="front"></span>
-      <span class="flap"></span>
-      <span class="seal"><span dir="ltr">D&amp;S</span></span>
-      <span class="addr"><b><small style="display:inline;font-size:15px">לכבוד </small>המשפחה היקרה</b></span>
-    </button>
-    <div class="env-hint">
-      <div>הזמנה משפחתית. מומלץ להגביר את הצליל 🎵</div>
-      <button class="btn btn-gold pulse" id="openBtn">לפתיחת ההזמנה</button>
-    </div>
-  </div>
-</div>
 
 <button id="mute" aria-label="השתקת המוזיקה">🔊</button>
 
 <!-- ======= HERO ======= -->
 <header id="top">
   <div class="wrap">
-    <span class="for reveal">המשפחה מוזמנת לערב הצעת הנישואין</span>
+    <span class="for reveal">משפחה וחברים, הוזמנתם לערב ההצעה</span>
     <div class="reveal" style="transition-delay:.15s">
       <div class="mark">
         <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fbe9b4"/><stop offset=".45" stop-color="#c99a45"/><stop offset="1" stop-color="#7f5a1e"/></linearGradient><linearGradient id="dg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e8f4ff"/><stop offset="1" stop-color="#bcd8ee"/></linearGradient></defs><ellipse cx="60" cy="80" rx="34" ry="30" fill="none" stroke="url(#rg)" stroke-width="9"/><path d="M50 50h20l-10 10z" fill="url(#rg)"/><path d="M44 34l8-10h16l8 10-16 20z" fill="url(#dg)" stroke="#a9c7de" stroke-width="1.2"/><path d="M44 34h32M52 24l4 10 4 20 4-20 4-10M56 34l4-10 4 10" fill="none" stroke="#a9c7de" stroke-width="1"/><path class="glint" d="M86 18l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff6d8"/><path class="glint g2" d="M34 14l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z" fill="#fff6d8"/></svg>
@@ -324,7 +305,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
       <span class="chip">בית משפחת דומב האלופים</span>
       <span class="chip">💍 <b>ערב הצעת נישואין</b></span>
     </div>
-    <div class="reveal" style="transition-delay:.85s"><a class="btn btn-gold" href="#countdown">כמה זמן נשאר?</a></div>
+    <div class="reveal" style="transition-delay:.85s;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn btn-gold" id="heroPlay">🎵 להפעלת שיר הפתיחה</button><a class="btn btn-line" href="#wall">🎙️ להקליט ברכה</a></div>
   </div>
 </header>
 
@@ -362,24 +343,6 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
   </div>
 </section>
 
-<!-- ======= THE RING ======= -->
-<section id="ring" class="center">
-  <div class="wrap">
-    <span class="kicker">הפריט החשוב ביותר בתפאורה</span>
-    <h2 class="h2">יש טבעת. <span class="gold">יש שאלה.</span></h2>
-    <p class="lead">בכל פרק יש רגע אחד שכולם מחכים לו. בפרק הזה הוא מגיע בקופסה קטנה.</p>
-    <div class="rb-wrap">
-      <button class="rbox" id="rbox" aria-label="לפתוח את קופסת הטבעת">
-        <span class="base"><span class="cush"></span></span>
-        <svg class="gem" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fbe9b4"/><stop offset=".45" stop-color="#c99a45"/><stop offset="1" stop-color="#7f5a1e"/></linearGradient><linearGradient id="dg2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e8f4ff"/><stop offset="1" stop-color="#bcd8ee"/></linearGradient></defs><ellipse cx="60" cy="82" rx="32" ry="28" fill="none" stroke="url(#rg2)" stroke-width="9"/><path d="M50 52h20l-10 10z" fill="url(#rg2)"/><path d="M42 36l9-12h18l9 12-18 22z" fill="url(#dg2)" stroke="#a9c7de" stroke-width="1.2"/><path d="M42 36h36M51 24l5 12 4 22 4-22 5-12M56 36l4-12 4 12" fill="none" stroke="#a9c7de" stroke-width="1"/><path class="glint" d="M90 16l2.4 7 7 2.4-7 2.4-2.4 7-2.4-7-7-2.4 7-2.4z" fill="#fff"/><path class="glint g2" d="M28 22l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" fill="#fff"/></svg>
-        <span class="lid"><i class="out"></i><i class="in"></i></span>
-      </button>
-      <div class="rb-msg" id="rbMsg" aria-live="polite"></div>
-      <button class="btn btn-gold rb-hint" id="rbBtn">💍 לפתוח את הקופסה</button>
-    </div>
-  </div>
-</section>
-
 <!-- ======= GALLERY ======= -->
 <section id="cast" class="center">
   <div class="wrap">
@@ -401,7 +364,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
       <form class="rec" id="recForm" novalidate>
         <h3 class="gold">מקליטים ברכה</h3>
         <label for="vbName">השם שלכם</label>
-        <input type="text" id="vbName" maxlength="40" autocomplete="name" placeholder="למשל: סבא וסבתא מבני ברק">
+        <input type="text" id="vbName" maxlength="40" autocomplete="name" placeholder="למשל: סבא וסבתא, או יוסי מהישיבה">
         <div class="hp" aria-hidden="true"><label for="vbSite">אתר</label><input type="text" id="vbSite" tabindex="-1" autocomplete="off"></div>
         <div class="mic-row">
           <button type="button" class="mic" id="micBtn" aria-label="התחלת הקלטה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg></button>
@@ -415,7 +378,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
         <div class="msg" id="vbMsg" role="status" aria-live="polite"></div>
       </form>
       <div class="wall">
-        <div class="wall-head"><b>הברכות של המשפחה</b><span id="wallCount"></span></div>
+        <div class="wall-head"><b>הברכות של המשפחה והחברים</b><span id="wallCount"></span></div>
         <div class="tapes" id="tapes"><div class="empty">טוענים ברכות…</div></div>
       </div>
     </div>
@@ -465,7 +428,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
 
 <footer>
   <div>ווארט – בנצי ודסי | הפרק הגדול · 23.12.2026 · 20:00</div>
-  <div style="margin-top:6px">הזמנה משפחתית פרטית. אינה קשורה לרשת 13.</div>
+  <div style="margin-top:6px">הזמנה פרטית למשפחה ולחברים. אינה קשורה לרשת 13.</div>
 </footer>
 
 <nav class="dock" aria-label="ניווט באתר">
@@ -555,17 +518,13 @@ au.addEventListener("timeupdate", () => { if (au.duration) $("prog").style.width
 $("playBtn").addEventListener("click", () => au.paused ? play(false) : au.pause());
 $("mute").addEventListener("click", () => au.paused ? play(false) : au.pause());
 
-/* ---------- open the envelope ---------- */
-let opened = false;
-function openEnv(){
-  if (opened) return; opened = true;
-  play(true);
-  $("env").classList.add("open");
-  setTimeout(() => { $("env").classList.add("gone"); document.body.classList.remove("sealed"); $("mute").classList.add("on");
-    document.querySelectorAll("#top .reveal").forEach(e => e.classList.add("in")); confetti(200); }, reduced ? 100 : 1900);
-}
-$("envBtn").addEventListener("click", openEnv);
-$("openBtn").addEventListener("click", openEnv);
+/* ---------- no envelope here: the page opens straight away ---------- */
+let opened = true;
+$("mute").classList.add("on");
+requestAnimationFrame(() => { document.querySelectorAll("#top .reveal").forEach(e => e.classList.add("in")); setTimeout(() => confetti(160), 500); });
+$("heroPlay").addEventListener("click", () => au.paused ? play(true) : au.pause());
+au.addEventListener("play", () => $("heroPlay").textContent = "❚❚ עצירת המוזיקה");
+au.addEventListener("pause", () => $("heroPlay").textContent = "🎵 להפעלת שיר הפתיחה");
 
 const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); revObs.unobserve(e.target); } }), {threshold:.15});
 
@@ -781,20 +740,7 @@ loadWall();
 setInterval(() => { if (!document.hidden) loadWall(); }, 20000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) loadWall(); });
 
-/* ---------- ring box ---------- */
-let rbOpen = false;
-function toggleBox(){
-  rbOpen = !rbOpen;
-  $("rbox").classList.toggle("open", rbOpen);
-  $("rbBtn").textContent = rbOpen ? "לסגור את הקופסה" : "💍 לפתוח את הקופסה";
-  $("rbox").setAttribute("aria-label", rbOpen ? "לסגור את קופסת הטבעת" : "לפתוח את קופסת הטבעת");
-  if (rbOpen){
-    $("rbMsg").innerHTML = "השאלה הגדולה תישאל פנים אל פנים<small>ב־23.12, בשעה 20:00. עד אז, זה נשאר בינינו 😉</small>";
-    setTimeout(() => confetti(160), 700);
-  } else $("rbMsg").textContent = "";
-}
-$("rbox").addEventListener("click", toggleBox);
-$("rbBtn").addEventListener("click", toggleBox);
+
 }
 </script>
 </body>
