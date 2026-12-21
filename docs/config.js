@@ -3,8 +3,8 @@ window.VORT_CONFIG = {
   eventISO: "2026-12-24T21:00:00+02:00",   // 24.12.2026, 21:00 שעון ישראל
 
   // קישורי ניווט – להדביק כאן קישור שיתוף (https://...) כשיהיה. כל עוד ריק, הכפתורים מושבתים.
-  wazeUrl: "",
-  gmapsUrl: "",
+  wazeUrl: "https://waze.com/ul?q=%D7%90%D7%9C%D7%A4%D7%A8%D7%93%20%D7%95%D7%99%D7%AA%D7%A7%D7%95%D7%9F%206%2C%20%D7%A8%D7%9E%D7%95%D7%AA%2C%20%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D&navigate=yes",
+  gmapsUrl: "https://www.google.com/maps/search/?api=1&query=%D7%90%D7%9C%D7%A4%D7%A8%D7%93%20%D7%95%D7%99%D7%AA%D7%A7%D7%95%D7%9F%206%2C%20%D7%A8%D7%9E%D7%95%D7%AA%2C%20%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
 
   // קיר הברכות הקוליות (דף המשפחה): כתובת הפרויקט והמפתח הציבורי מ-Supabase
   supabase: { url: "https://zdurvruevozpgkaliygw.supabase.co", key: "sb_publishable_siYDRQhD__muS-vtfxIdoQ_FVhks-jj" },
