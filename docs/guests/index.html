@@ -57,6 +57,22 @@ section{position:relative;padding:68px 0}
 .swirl{position:absolute;width:70vmax;height:70vmax;border-radius:50%;border:1px solid rgba(180,138,60,.18);box-shadow:inset 0 0 0 18px rgba(180,138,60,.04)}
 .swirl.a{top:-30vmax;right:-30vmax}.swirl.b{bottom:-35vmax;left:-30vmax}
 #glitter{position:absolute;inset:0;width:100%;height:100%}
+/* gold letter field, after the show's title cards */
+.glyphs{position:absolute;left:0;right:0;height:19vh;overflow:hidden;pointer-events:none}
+.glyphs.top{top:0;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.glyphs.bot{bottom:0;-webkit-mask-image:linear-gradient(transparent,#000 65%);mask-image:linear-gradient(transparent,#000 65%)}
+.bg .glyphs{opacity:.55}
+.glyphs i{position:absolute;font:normal 900 1em/1 "Frank Ruhl Libre",serif;background:linear-gradient(155deg,#fff4d2 0%,#e8c57e 22%,#a5742a 52%,#f6e0a6 72%,#86591a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 2px rgba(105,70,18,.35))}
+.glyphs i.far{filter:blur(2.5px);opacity:.75}
+.plat{position:absolute;left:50%;translate:-50% 0;width:min(86vw,760px);height:min(10vh,110px);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,251,240,.95),rgba(246,234,208,.65) 70%,rgba(201,154,69,.0));box-shadow:0 0 0 1.5px rgba(201,154,69,.28),0 10px 24px rgba(138,100,36,.14)}
+.plat.t{top:11vh}.plat.b{bottom:12vh}
+.bg .plat{opacity:.35}
+.env-decor{position:absolute!important;inset:0;z-index:0!important;overflow:hidden}
+#env>div:not(.env-decor){position:relative;z-index:1}
+@media (prefers-reduced-motion:no-preference){.glyphs i:not(.far){animation:gl 6s ease-in-out infinite alternate}}
+@keyframes gl{to{background-position:0 0;filter:drop-shadow(0 3px 2px rgba(105,70,18,.35)) brightness(1.12)}}
+
 
 /* ---------- envelope ---------- */
 #env{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;text-align:center;background:
@@ -330,10 +346,11 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
 </head>
 <body class="sealed">
 
-<div class="bg" aria-hidden="true"><div class="ray"></div><div class="swirl a"></div><div class="swirl b"></div><canvas id="glitter"></canvas></div>
+<div class="bg" aria-hidden="true"><div class="plat t"></div><div class="plat b"></div><div class="glyphs top"></div><div class="glyphs bot"></div><div class="ray"></div><div class="swirl a"></div><div class="swirl b"></div><canvas id="glitter"></canvas></div>
 
 <!-- ======= the envelope ======= -->
 <div id="env" role="dialog" aria-label="מעטפת הזמנה">
+  <div class="env-decor" aria-hidden="true"><div class="plat t"></div><div class="plat b"></div><div class="glyphs top"></div><div class="glyphs bot"></div></div>
   <div>
     <div class="env-top">✦ הזמנה אישית לערב מיוחד ✦</div>
     <button class="envelope" id="envBtn" aria-label="לפתיחת המעטפה">
@@ -952,6 +969,23 @@ setInterval(() => { if (!document.hidden){ loadWall(); loadSettings(); loadRsvp(
 document.addEventListener("visibilitychange", () => { if (!document.hidden){ loadWall(); loadRsvp(); } });
 
 
+}
+
+/* ---------- gold letter field (fixed seed, same look every visit) ---------- */
+{
+  const ABC = "אבגדהוזחטיכלמנסעפצקרשת";
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const fill = el => {
+    const n = innerWidth < 600 ? 16 : 26, top = el.classList.contains("top");
+    let h = "";
+    for (let i = 0; i < n; i++){
+      const far = rnd() < .35, size = far ? 26 + rnd() * 34 : 40 + rnd() * 60;
+      const y = top ? -18 + rnd() * 70 : 20 + rnd() * 80;
+      h += `<i class="${far ? "far" : ""}" style="font-size:${size.toFixed(0)}px;left:${(rnd() * 104 - 4).toFixed(1)}%;top:${y.toFixed(0)}%;rotate:${(rnd() * 70 - 35).toFixed(0)}deg;transform:scaleY(${(.55 + rnd() * .35).toFixed(2)}) skewX(${(rnd() * 30 - 15).toFixed(0)}deg)">${ABC[Math.floor(rnd() * ABC.length)]}</i>`;
+    }
+    el.innerHTML = h;
+  };
+  document.querySelectorAll(".glyphs").forEach(fill);
 }
 </script>
 </body>
