@@ -23,6 +23,7 @@ grant select (id, name, status, guests, created_at, updated_at) on public.rsvps 
 -- אישור או שינוי של אישור הגעה. כל מכשיר מעדכן רק את האישור שלו.
 create or replace function public.rsvp_submit(device uuid, name text, status text, guests int)
 returns uuid language plpgsql security definer set search_path = public as $$
+#variable_conflict use_column
 declare rid uuid;
 begin
   insert into public.rsvps as r (device, name, status, guests)
