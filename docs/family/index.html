@@ -143,6 +143,34 @@ section{position:relative;padding:68px 0}
 .tape .pr{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gg)}
 .tape.on{border-color:var(--gold);background:#fffaf0}
 .empty{text-align:center;color:var(--mute);padding:36px 10px}
+/* rsvp */
+.rs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:26px;text-align:start}
+@media(min-width:900px){.rs-grid{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+.rs-choices{display:grid;gap:10px;margin-top:16px}
+.rs-ch{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 16px;border-radius:16px;border:1.5px solid var(--gold-l);background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:18px;cursor:pointer;text-align:start;transition:border-color .2s,background .2s,transform .15s}
+.rs-ch i{font-style:normal;font-size:24px;width:34px;text-align:center}
+.rs-ch:active{transform:scale(.98)}
+.rs-ch[aria-checked=true]{border-color:var(--gold);background:#fff6df;box-shadow:0 0 0 3px rgba(180,138,60,.25)}
+.rs-ch[data-v=no][aria-checked=true]{border-color:#a3394a;background:#fbeef0;box-shadow:0 0 0 3px rgba(163,57,74,.18)}
+.rs-guests{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-weight:800}
+.stepper{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--gold-l);border-radius:999px;padding:4px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:0;background:var(--gg);background-size:220% 100%;color:#fffaf0;font-size:22px;font-weight:900;cursor:pointer;line-height:1}
+.stepper b{min-width:34px;text-align:center;font-family:"Frank Ruhl Libre";font-size:22px}
+.rs-send{width:100%;margin-top:18px}
+.rs-done{text-align:center;padding:6px 0 4px}
+.rs-done b{display:block;font-family:"Frank Ruhl Libre";font-size:22px;color:var(--gold-d);margin-bottom:12px}
+.rs-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.rs-sum div{background:#fff;border:1px solid var(--gold-l);border-radius:14px;padding:8px 6px;text-align:center}
+.rs-sum b{display:block;font-family:"Frank Ruhl Libre";font-weight:900;font-size:26px;line-height:1.1;color:var(--gold-d)}
+.rs-sum span{font-size:13px;font-weight:800;color:var(--mute)}
+.rs-box{height:340px;overflow-y:auto;overscroll-behavior:contain;background:#fff;border:2px solid var(--gold-l);border-radius:16px;padding:6px 12px;box-shadow:inset 0 2px 8px rgba(138,100,36,.08)}
+.rs-box:focus{outline:none;border-color:var(--gold)}
+.rs-grp{position:sticky;top:-6px;background:#fff;padding:10px 0 6px;font-weight:900;color:var(--gold-d);border-bottom:1px solid var(--gold-l);z-index:1}
+.rs-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #efe2c2}
+.rs-row:last-child{border-bottom:0}
+.rs-row .nm{flex:1;min-width:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs-row .ct{flex:none;color:var(--mute);font-size:14px;font-weight:700}
+.rs-row .del{position:static;min-height:30px;padding:2px 10px;font-size:12px}
 /* ring box */
 .tw{position:relative}
 .del{position:absolute;top:8px;left:8px;z-index:2;min-height:34px;padding:4px 12px;border-radius:10px;border:0;background:#7a1f2b;color:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
@@ -334,7 +362,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
       <span class="chip">בית משפחת דומב האלופים</span>
       <span class="chip">💍 <b>ערב הצעת נישואין</b></span>
     </div>
-    <div class="reveal" style="transition-delay:.85s;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-gold" href="#countdown">כמה זמן נשאר?</a><a class="btn btn-line" href="#wall">🎙️ להקליט ברכה</a></div>
+    <div class="reveal" style="transition-delay:.85s;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-gold" href="#rsvp">✔ אישור הגעה</a><a class="btn btn-line" href="#wall">🎙️ להקליט ברכה</a></div>
   </div>
 </header>
 
@@ -356,18 +384,41 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
   </div>
 </section>
 
-<!-- ======= HOW IT STARTED ======= -->
-<section id="start" class="center">
+<!-- ======= RSVP ======= -->
+<section id="rsvp" class="center">
   <div class="wrap">
-    <span class="kicker">בפרק הראשון</span>
-    <h2 class="h2">כך הכל <span class="gold">התחיל</span></h2>
-    <div class="stamp">
-      <div><b class="gold">03:00</b><span>בלילה</span></div>
-      <div><b class="gold">21.4.26</b><span>התאריך</span></div>
+    <span class="kicker">אישור הגעה</span>
+    <h2 class="h2">מגיעים <span class="gold">לשידור?</span></h2>
+    <p class="lead">בוחרים תשובה בלחיצה ושולחים. אפשר לשנות את התשובה בכל רגע מאותו טלפון.</p>
+    <div class="rs-grid">
+      <form class="rec rs-form" id="rsForm" novalidate>
+        <div id="rsDone" class="rs-done" hidden>
+          <b id="rsDoneTxt"></b>
+          <button type="button" class="btn btn-line" id="rsEdit">לשנות את התשובה</button>
+        </div>
+        <div id="rsFields">
+        <label for="rsName">השם שלכם</label>
+        <input type="text" id="rsName" maxlength="40" autocomplete="name" placeholder="למשל: משפחת כהן, או יוסי מהישיבה">
+        <div class="hp" aria-hidden="true"><label for="rsSite">אתר</label><input type="text" id="rsSite" tabindex="-1" autocomplete="off"></div>
+        <div class="rs-choices" role="radiogroup" aria-label="האם תגיעו?">
+          <button type="button" class="rs-ch" data-v="yes" role="radio" aria-checked="false"><i>🎉</i>בטח שמגיע :)</button>
+          <button type="button" class="rs-ch" data-v="maybe" role="radio" aria-checked="false"><i>🤔</i>אולי אגיע</button>
+          <button type="button" class="rs-ch" data-v="no" role="radio" aria-checked="false"><i>💌</i>רוצה אבל לא יכול :(</button>
+        </div>
+        <div class="rs-guests" id="rsGuestsRow" hidden>
+          <span>כמה תהיו?</span>
+          <div class="stepper" dir="ltr"><button type="button" id="rsMinus" aria-label="פחות">−</button><b id="rsGuests" aria-live="polite">1</b><button type="button" id="rsPlus" aria-label="יותר">+</button></div>
+        </div>
+        <button type="submit" class="btn btn-gold rs-send" id="rsSend">✔ שליחת אישור</button>
+        </div>
+        <div class="msg" id="rsMsg" role="status" aria-live="polite"></div>
+      </form>
+      <div class="wall rs-list">
+        <div class="wall-head"><b>רשימת המוזמנים</b><span id="rsTotal"></span></div>
+        <div class="rs-sum" id="rsSum"></div>
+        <div class="rs-box" id="rsBox" tabindex="0" aria-label="רשימת אישורי ההגעה"><div class="empty">טוענים את הרשימה…</div></div>
+      </div>
     </div>
-    <p class="lead">הכל התחיל ב־3 בלילה, בתאריך 21.4.26. הודעה אחת קטנה, ומשם... כבר מכירים את ההמשך.</p>
-    <div class="phone"><div class="scr" tabindex="0" aria-label="צילום השיחה הראשונה"><img src="../photos/how-it-started.jpg" alt="צילום מסך של השיחה הראשונה, 21.4.26" decoding="async"></div></div>
-    <div class="scroll-hint">אפשר לגלול בתוך הטלפון</div>
   </div>
 </section>
 
@@ -389,7 +440,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
     <h2 class="h2">ברכה <span class="gold">בקול שלכם</span></h2>
     <p class="lead">כותבים שם, לוחצים על המיקרופון ומקליטים ברכה של עד דקה. כל הברכות מופיעות כאן, ולחיצה על ברכה משמיעה אותה.</p>
     <div class="admin" id="admin" hidden>
-      <h3>🔐 ניהול קיר הברכות</h3>
+      <h3>🔐 ניהול הברכות ואישורי ההגעה</h3>
       <div class="row" id="adminLogin">
         <input type="password" id="adminPin" autocomplete="current-password" placeholder="הקוד הסודי">
         <button type="button" class="btn btn-gold" id="adminIn">כניסה</button>
@@ -400,7 +451,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
           <button type="button" class="btn btn-line" id="adminOut">יציאה</button>
         </div>
         <div class="st" id="adminState"></div>
-        <div style="color:var(--mute);font-size:14px;margin-top:6px">ליד כל ברכה בקיר מופיע עכשיו כפתור "מחיקה".</div>
+        <div style="color:var(--mute);font-size:14px;margin-top:6px">ליד כל ברכה בקיר וליד כל שם ברשימת המוזמנים מופיע עכשיו כפתור "מחיקה".</div>
       </div>
       <div class="msg" id="adminMsg" role="status" aria-live="polite"></div>
     </div>
@@ -481,6 +532,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
 <nav class="dock" aria-label="ניווט באתר">
   <a href="#top" data-s="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>פתיח</a>
   <a href="#countdown" data-s="countdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>ספירה</a>
+  <a href="#rsvp" data-s="rsvp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>הגעה</a>
   <a href="#cast" data-s="cast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1"/><rect x="7" y="6" width="10" height="9"/></svg>תמונות</a>
   <a href="#wall" data-s="wall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>ברכות</a>
   <a href="#where" data-s="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>מיקום</a>
@@ -645,7 +697,7 @@ if (!CFG.wazeUrl && !CFG.gmapsUrl) $("navNote").textContent = "קישורי הנ
 /* ---------- dock highlight ---------- */
 const dockLinks = [...document.querySelectorAll(".dock a")];
 const secObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) dockLinks.forEach(a => a.classList.toggle("on", a.dataset.s === e.target.id)); }), {rootMargin:"-45% 0px -50% 0px"});
-["top","countdown","cast","wall","where"].forEach(id => secObs.observe($(id)));
+["top","countdown","rsvp","cast","wall","where"].forEach(id => secObs.observe($(id)));
 
 /* ---------- voice blessings (Supabase: Postgres table + Storage bucket) ---------- */
 const SB = CFG.supabase && CFG.supabase.url && CFG.supabase.key ? { url: CFG.supabase.url.replace(/\/+$/, ""), key: CFG.supabase.key } : null;
@@ -804,7 +856,7 @@ function setAdmin(pin){
   adminPin = pin;
   try { pin ? sessionStorage.setItem("vort-admin", pin) : sessionStorage.removeItem("vort-admin"); } catch(_){}
   $("adminLogin").hidden = !!pin; $("adminTools").hidden = !pin;
-  forceRender = true; renderWall(); applyRecOpen();
+  forceRender = true; renderWall(); applyRecOpen(); renderRsvp();
 }
 async function adminLogin(pin){
   if (!SB) return;
@@ -835,12 +887,119 @@ function checkAdminHash(){
   $("admin").hidden = !on;
   if (on){ let saved = ""; try { saved = sessionStorage.getItem("vort-admin") || ""; } catch(_){} if (saved && !adminPin) adminLogin(saved); }
 }
+
+/* ---------- RSVP (Supabase table rsvps + rpc rsvp_submit) ---------- */
+const RS_LABEL = { yes: "בטח שמגיע :)", maybe: "אולי אגיע", no: "רוצה אבל לא יכול :(" };
+const RS_GROUP = { yes: "🎉 מגיעים", maybe: "🤔 אולי", no: "💌 רוצים אבל לא יכולים" };
+const rsSay = (t, ok) => { $("rsMsg").textContent = t; $("rsMsg").className = "msg " + (t ? (ok ? "ok" : "err") : ""); };
+let rsRows = [], rsChoice = "", rsGuests = 1, rsSending = false;
+const rsT0 = Date.now();
+let rsMine = null;
+try { rsMine = JSON.parse(localStorage.getItem("vort-rsvp") || "null"); } catch(_){}
+function rsDevice(){
+  let d = ""; try { d = localStorage.getItem("vort-device") || ""; } catch(_){}
+  if (!/^[0-9a-f-]{36}$/.test(d)){ d = uuid(); try { localStorage.setItem("vort-device", d); } catch(_){} }
+  return d;
+}
+function rsPick(v){
+  rsChoice = v;
+  document.querySelectorAll(".rs-ch").forEach(b => b.setAttribute("aria-checked", String(b.dataset.v === v)));
+  $("rsGuestsRow").hidden = !(v === "yes" || v === "maybe");
+  rsSay("");
+}
+function rsSetGuests(n){ rsGuests = Math.max(1, Math.min(20, n)); $("rsGuests").textContent = rsGuests; }
+function rsShowDone(){
+  const on = !!rsMine;
+  $("rsDone").hidden = !on; $("rsFields").hidden = on;
+  if (on) $("rsDoneTxt").textContent = "תודה, " + rsMine.name + "! התשובה שלך: " + RS_LABEL[rsMine.status] + (rsMine.status !== "no" && rsMine.guests > 1 ? " (" + rsMine.guests + " משתתפים)" : "");
+}
+document.querySelectorAll(".rs-ch").forEach(b => b.addEventListener("click", () => rsPick(b.dataset.v)));
+$("rsMinus").addEventListener("click", () => rsSetGuests(rsGuests - 1));
+$("rsPlus").addEventListener("click", () => rsSetGuests(rsGuests + 1));
+$("rsEdit").addEventListener("click", () => {
+  $("rsName").value = rsMine.name; rsPick(rsMine.status); rsSetGuests(rsMine.guests || 1);
+  $("rsDone").hidden = true; $("rsFields").hidden = false; rsSay("");
+});
+$("rsForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (rsSending) return;
+  const name = $("rsName").value.replace(/\s+/g, " ").trim();
+  if ($("rsSite").value) return;
+  if (name.length < 2){ rsSay("נא לכתוב שם (לפחות 2 אותיות).", false); $("rsName").focus(); return; }
+  if (/https?:|www\.|[<>]/i.test(name)){ rsSay("השם לא יכול לכלול קישורים או סימנים מיוחדים.", false); return; }
+  if (!rsChoice){ rsSay("נא לבחור אחת משלוש התשובות.", false); return; }
+  if (Date.now() - rsT0 < 2500){ rsSay("רגע, רק נטען… נסו שוב.", false); return; }
+  if (!SB){ rsSay("אישור ההגעה יתחבר בקרוב.", false); return; }
+  rsSending = true; $("rsSend").disabled = true; rsSay("שולחים…", true);
+  const guests = rsChoice === "no" ? 0 : rsGuests;
+  try {
+    const r = await rpc("rsvp_submit", { device: rsDevice(), name, status: rsChoice, guests });
+    if (!r.ok) throw new Error(r.status);
+    rsMine = { name, status: rsChoice, guests };
+    try { localStorage.setItem("vort-rsvp", JSON.stringify(rsMine)); } catch(_){}
+    rsShowDone(); rsSay(rsChoice === "no" ? "תודה שעדכנת! נתגעגע 💛" : "האישור נשלח. נתראה בשידור! 🎉", true);
+    if (rsChoice === "yes") confetti(120);
+    loadRsvp();
+  } catch(_){ rsSay("השליחה לא הצליחה. בדקו את החיבור ונסו שוב.", false); }
+  rsSending = false; $("rsSend").disabled = false;
+});
+function renderRsvp(){
+  const box = $("rsBox");
+  const cnt = { yes: 0, maybe: 0, no: 0 }, ppl = { yes: 0, maybe: 0 };
+  rsRows.forEach(r => { cnt[r.status]++; if (r.status !== "no") ppl[r.status] += Math.max(1, r.guests | 0); });
+  $("rsSum").innerHTML = "";
+  [["yes", "מגיעים", ppl.yes], ["maybe", "אולי", ppl.maybe], ["no", "לא יכולים", cnt.no]].forEach(([k, t, n]) => {
+    const d = document.createElement("div"); const b = document.createElement("b"); const sp = document.createElement("span");
+    b.textContent = n; sp.textContent = t; d.append(b, sp); $("rsSum").append(d);
+  });
+  $("rsTotal").textContent = rsRows.length ? rsRows.length + " אישורים · " + ppl.yes + " משתתפים מגיעים" : "";
+  box.innerHTML = "";
+  if (!SB){ box.innerHTML = '<div class="empty">רשימת המוזמנים תתחבר בקרוב.</div>'; return; }
+  if (!rsRows.length){ box.innerHTML = '<div class="empty">עוד אין אישורים. מי יהיה הראשון? 🎉</div>'; return; }
+  ["yes", "maybe", "no"].forEach(k => {
+    const list = rsRows.filter(r => r.status === k);
+    if (!list.length) return;
+    const g = document.createElement("div"); g.className = "rs-grp";
+    g.textContent = RS_GROUP[k] + " (" + (k === "no" ? list.length : ppl[k]) + ")";
+    box.append(g);
+    list.forEach(r => {
+      const row = document.createElement("div"); row.className = "rs-row";
+      const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = r.name;
+      row.append(nm);
+      if (k !== "no" && r.guests > 1){ const ct = document.createElement("span"); ct.className = "ct"; ct.textContent = r.guests + " משתתפים"; row.append(ct); }
+      if (adminPin){ const d = document.createElement("button"); d.type = "button"; d.className = "del"; d.textContent = "🗑 מחיקה"; d.addEventListener("click", () => delRsvp(r.id)); row.append(d); }
+      box.append(row);
+    });
+  });
+}
+let loadingRs = false;
+async function loadRsvp(){
+  if (!SB){ renderRsvp(); return; }
+  if (loadingRs) return; loadingRs = true;
+  try {
+    const r = await fetch(`${SB.url}/rest/v1/rsvps?select=id,name,status,guests,created_at&order=created_at.asc&limit=1000`, { headers: sbHead() });
+    if (!r.ok) throw new Error(r.status);
+    rsRows = (await r.json()).filter(x => x && typeof x.name === "string" && RS_LABEL[x.status]);
+    renderRsvp();
+  } catch(_){ if (!rsRows.length) $("rsBox").innerHTML = '<div class="empty">לא הצלחנו לטעון את הרשימה. ננסה שוב בעוד רגע…</div>'; }
+  loadingRs = false;
+}
+async function delRsvp(id){
+  const r0 = rsRows.find(x => x.id === id); if (!r0 || !adminPin) return;
+  if (!window.confirm("למחוק את " + r0.name + " מרשימת המוזמנים?")) return;
+  try { const r = await rpc("admin_delete_rsvp", { pin: adminPin, rid: id });
+        if (!r.ok) throw new Error(r.status);
+        rsRows = rsRows.filter(x => x.id !== id); renderRsvp(); aSay("השם נמחק מהרשימה.", true); }
+  catch(_){ aSay("המחיקה לא הצליחה.", false); }
+}
+rsShowDone();
 addEventListener("hashchange", checkAdminHash);
 checkAdminHash();
 loadSettings();
 loadWall();
-setInterval(() => { if (!document.hidden){ loadWall(); loadSettings(); } }, 20000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) loadWall(); });
+loadRsvp();
+setInterval(() => { if (!document.hidden){ loadWall(); loadSettings(); loadRsvp(); } }, 20000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden){ loadWall(); loadRsvp(); } });
 
 
 }
