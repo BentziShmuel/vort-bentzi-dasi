@@ -18,13 +18,15 @@ window.VORT_CONFIG = {
       { src: "photos/bentzi-1.jpg", caption: "המועמד: בנצי שמואל" }
     ],
     dasi: [
-      { src: "photos/dasi-1.jpg", caption: "המועמדת: דסי בקר" }
+      { src: "photos/dasi-2.jpg", caption: "המועמדת: דסי בקר" }
     ],
     together: [
-      { src: "photos/together-1.jpg", caption: "בין חומות ירושלים" },
       { src: "photos/together-2.jpg", caption: "יום של שמש וחיוכים" },
       { src: "photos/together-3.jpg", caption: "ישיבת הפקה, עם מאפים" },
-      { src: "photos/together-4.jpg", caption: "בדרך לפרק הבא" }
+      { src: "photos/together-4.jpg", caption: "בדרך לפרק הבא" },
+      { src: "photos/together-5.jpg", caption: "אישור רשמי מההפקה 👍" },
+      { src: "photos/together-6.jpg", caption: "ברחבת הכותל" },
+      { src: "photos/together-7.jpg", caption: "שקיעה מול הים" }
     ],
     family: [
       { src: "photos/family-4.jpg", caption: "המשפחה בהרכב מלא" },
