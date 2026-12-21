@@ -114,19 +114,9 @@ section{position:relative;padding:68px 0}
 .rec{background:var(--ivory);border:1px solid var(--gold-l);border-radius:22px;padding:22px;box-shadow:0 14px 34px rgba(138,100,36,.15);align-self:start;position:relative}
 .rec h3{font-size:26px}
 .rec label{display:block;font-weight:800;margin:14px 0 6px}
-.rec input[type=text]{width:100%;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--gold-l);border-radius:12px;padding:12px 14px;min-height:48px}
-.rec input[type=text]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(180,138,60,.2)}
-.mic-row{display:flex;align-items:center;gap:16px;margin-top:18px}
-.mic{width:84px;height:84px;border-radius:50%;flex:none;border:0;cursor:pointer;display:grid;place-items:center;background:var(--gg);background-size:220% 100%;box-shadow:0 10px 26px rgba(138,100,36,.35),inset 0 1px 0 rgba(255,255,255,.55)}
-.mic svg{width:34px;height:34px;fill:#fffaf0}
-.mic.live{background:radial-gradient(circle,#a3394a,#6e1a27);animation:recp 1.2s ease-in-out infinite}
-@keyframes recp{50%{box-shadow:0 0 0 14px rgba(122,31,43,.15),0 10px 26px rgba(122,31,43,.4)}}
-.mic[disabled]{opacity:.45;cursor:not-allowed}
-.mic-info b{display:block;font-family:"Frank Ruhl Libre";font-size:22px;font-variant-numeric:tabular-nums}
-.mic-info span{color:var(--mute);font-size:14px}
-.preview{display:none;margin-top:16px;gap:10px;flex-wrap:wrap}
-.preview.on{display:flex}
-.preview .btn{flex:1 1 120px;min-height:46px;padding:10px 16px;font-size:16px}
+.rec input[type=text],.rec textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--gold-l);border-radius:12px;padding:12px 14px;min-height:48px}
+.rec textarea{resize:vertical;min-height:130px;line-height:1.6}
+.rec textarea:focus,.rec input[type=text]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(180,138,60,.2)}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 .msg{min-height:24px;margin-top:12px;font-weight:800}
 .msg.err{color:#a3243a}.msg.ok{color:#2f7d43}
@@ -134,16 +124,31 @@ section{position:relative;padding:68px 0}
 .wall-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .wall-head b{font-family:"Frank Ruhl Libre";font-size:22px}
 .wall-head span{color:var(--mute);font-size:14px}
-.tapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
-.tape{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;border:1px solid var(--gold-l);border-radius:16px;padding:12px 14px;cursor:pointer;box-shadow:0 6px 16px rgba(138,100,36,.1);font:inherit;color:inherit;animation:fade .5s both;position:relative;overflow:hidden}
-.tape:hover{border-color:var(--gold)}
-.tape .pl{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--gg);background-size:220% 100%;color:#fffaf0;font-size:16px;box-shadow:0 4px 10px rgba(138,100,36,.3)}
-.tape .tx{flex:1;min-width:0}
-.tape .nm{display:block;font-family:"Frank Ruhl Libre";font-weight:900;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tape .mt{display:block;color:var(--mute);font-size:13px}
-.tape .pr{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gg)}
-.tape.on{border-color:var(--gold);background:#fffaf0}
 .empty{text-align:center;color:var(--mute);padding:36px 10px}
+/* written blessings */
+.b-count{text-align:left;color:var(--mute);font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums}
+.emo{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.emo button{width:44px;height:44px;border-radius:12px;border:1px solid var(--gold-l);background:#fff;font-size:22px;cursor:pointer;line-height:1}
+.emo button:active{transform:scale(.92)}
+.b-styles{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:800}
+.b-styles button{width:40px;height:40px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px var(--gold-l)}
+.b-styles button[aria-checked=true]{box-shadow:0 0 0 3px var(--gold)}
+.b-send{width:100%;margin-top:16px}
+.notes{columns:1;column-gap:14px}
+@media(min-width:620px){.notes{columns:2}}
+.bnote{break-inside:avoid;position:relative;margin:0 0 14px;padding:22px 18px 14px;border-radius:18px;background:#fff;border:1px solid var(--gold-l);box-shadow:0 10px 22px rgba(138,100,36,.13);animation:fade .5s both}
+.bnote:nth-child(odd){rotate:-.6deg}.bnote:nth-child(even){rotate:.6deg}
+.bnote::before{content:"”";position:absolute;top:-8px;right:14px;font:900 64px/1 "Frank Ruhl Libre",serif;color:var(--gold-l)}
+.bnote p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.65}
+.bnote .sig{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(138,100,36,.3);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.bnote .sig b{font-family:"Frank Ruhl Libre";font-weight:900;font-size:18px;color:var(--gold-d);overflow-wrap:anywhere}
+.bnote .sig span{color:var(--mute);font-size:13px;flex:none}
+.bnote.s1{background:linear-gradient(160deg,#fff8e6,#f6e2b0)}
+.bnote.s2{background:linear-gradient(160deg,#8e2a37,#5e1520);border-color:#5e1520;color:#fff5e8}
+.bnote.s2 .sig b{color:#f3d58f}.bnote.s2 .sig span{color:#e9cfc0}.bnote.s2 .sig{border-color:rgba(243,213,143,.4)}.bnote.s2::before{color:rgba(243,213,143,.45)}
+.bnote.s3{background:linear-gradient(160deg,#f3f5ea,#dfe6cc)}
+.bnote .del{top:auto;bottom:10px;left:10px}
+.more{display:flex;margin:6px auto 0}
 /* rsvp */
 .rs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:26px;text-align:start}
 @media(min-width:900px){.rs-grid{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
@@ -363,7 +368,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
       <span class="chip">בית משפחת דומב האלופים</span>
       <span class="chip">💍 <b>ערב הצעת נישואין</b></span>
     </div>
-    <div class="reveal" style="transition-delay:.85s;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-gold" href="#rsvp">✔ אישור הגעה</a><a class="btn btn-line" href="#wall">🎙️ להקליט ברכה</a></div>
+    <div class="reveal" style="transition-delay:.85s;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-gold" href="#rsvp">✔ אישור הגעה</a><a class="btn btn-line" href="#wall">✍️ לכתוב ברכה</a></div>
   </div>
 </header>
 
@@ -434,12 +439,12 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
   </div>
 </section>
 
-<!-- ======= VOICE BLESSINGS ======= -->
+<!-- ======= WRITTEN BLESSINGS ======= -->
 <section id="wall" class="center">
   <div class="wrap">
     <span class="kicker">קיר הברכות</span>
-    <h2 class="h2">ברכה <span class="gold">בקול שלכם</span></h2>
-    <p class="lead">כותבים שם, לוחצים על המיקרופון ומקליטים ברכה של עד דקה. כל הברכות מופיעות כאן, ולחיצה על ברכה משמיעה אותה.</p>
+    <h2 class="h2">ברכה <span class="gold">מכל הלב</span></h2>
+    <p class="lead">כותבים כמה מילים לבנצי ודסי, מוסיפים אימוג'י, בוחרים צבע לכרטיס ושולחים. כל הברכות מופיעות כאן על הקיר.</p>
     <div class="admin" id="admin" hidden>
       <h3>🔐 ניהול הברכות ואישורי ההגעה</h3>
       <div class="row" id="adminLogin">
@@ -448,7 +453,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
       </div>
       <div id="adminTools" hidden>
         <div class="row">
-          <button type="button" class="btn btn-gold" id="recToggle">סגירת ההקלטה</button>
+          <button type="button" class="btn btn-gold" id="recToggle">סגירת הכתיבה</button>
           <button type="button" class="btn btn-line" id="adminOut">יציאה</button>
         </div>
         <div class="st" id="adminState"></div>
@@ -457,28 +462,26 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
       <div class="msg" id="adminMsg" role="status" aria-live="polite"></div>
     </div>
     <div class="vb-grid">
-      <form class="rec" id="recForm" novalidate>
-        <div class="closed" id="recClosed" hidden><b>ההקלטה נסגרה</b><span>תודה לכל מי שבירך! אפשר להמשיך לשמוע את הברכות בקיר.</span></div>
+      <form class="rec" id="bForm" novalidate>
+        <div class="closed" id="recClosed" hidden><b>הכתיבה נסגרה</b><span>תודה לכל מי שבירך! אפשר להמשיך לקרוא את הברכות בקיר.</span></div>
         <div id="recOpen">
-        <h3 class="gold">מקליטים ברכה</h3>
-        <label for="vbName">השם שלכם</label>
-        <input type="text" id="vbName" maxlength="40" autocomplete="name" placeholder="למשל: סבא וסבתא, או יוסי מהישיבה">
-        <div class="hp" aria-hidden="true"><label for="vbSite">אתר</label><input type="text" id="vbSite" tabindex="-1" autocomplete="off"></div>
-        <div class="mic-row">
-          <button type="button" class="mic" id="micBtn" aria-label="התחלת הקלטה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg></button>
-          <div class="mic-info"><b id="recTime" dir="ltr" style="text-align:right">0:00 / 1:00</b><span id="recState">לחצו על המיקרופון כדי להתחיל</span></div>
-        </div>
-        <div class="preview" id="preview">
-          <button type="button" class="btn btn-line" id="pvPlay">▶ לשמוע</button>
-          <button type="button" class="btn btn-line" id="pvAgain">להקליט מחדש</button>
-          <button type="submit" class="btn btn-gold" id="vbSend">📣 שליחה לקיר</button>
-        </div>
-        <div class="msg" id="vbMsg" role="status" aria-live="polite"></div>
+        <h3 class="gold">כותבים ברכה</h3>
+        <label for="bName">השם שלכם</label>
+        <input type="text" id="bName" maxlength="40" autocomplete="name" placeholder="למשל: סבא וסבתא, או יוסי מהישיבה">
+        <label for="bText">הברכה</label>
+        <textarea id="bText" maxlength="600" rows="5" placeholder="מזל טוב! שתזכו לבנות בית נאמן בישראל..."></textarea>
+        <div class="b-count"><span id="bCount">0</span>/600</div>
+        <div class="emo" id="emo" aria-label="הוספת אימוג'י"></div>
+        <div class="b-styles" role="radiogroup" aria-label="צבע הכרטיס" id="bStyles"></div>
+        <div class="hp" aria-hidden="true"><label for="bSite">אתר</label><input type="text" id="bSite" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" class="btn btn-gold b-send" id="bSend">💌 שליחה לקיר</button>
+        <div class="msg" id="bMsg" role="status" aria-live="polite"></div>
         </div>
       </form>
       <div class="wall">
         <div class="wall-head"><b>הברכות של המשפחה והחברים</b><span id="wallCount"></span></div>
-        <div class="tapes" id="tapes"><div class="empty">טוענים ברכות…</div></div>
+        <div class="notes" id="notes"><div class="empty">טוענים ברכות…</div></div>
+        <button type="button" class="btn btn-line more" id="more" hidden>להציג עוד ברכות</button>
       </div>
     </div>
   </div>
@@ -535,7 +538,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px
   <a href="#countdown" data-s="countdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>ספירה</a>
   <a href="#rsvp" data-s="rsvp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>הגעה</a>
   <a href="#cast" data-s="cast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1"/><rect x="7" y="6" width="10" height="9"/></svg>תמונות</a>
-  <a href="#wall" data-s="wall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>ברכות</a>
+  <a href="#wall" data-s="wall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>ברכות</a>
   <a href="#where" data-s="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>מיקום</a>
 </nav>
 
@@ -700,150 +703,93 @@ const dockLinks = [...document.querySelectorAll(".dock a")];
 const secObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) dockLinks.forEach(a => a.classList.toggle("on", a.dataset.s === e.target.id)); }), {rootMargin:"-45% 0px -50% 0px"});
 ["top","countdown","rsvp","cast","wall","where"].forEach(id => secObs.observe($(id)));
 
-/* ---------- voice blessings (Supabase: Postgres table + Storage bucket) ---------- */
+/* ---------- written blessings (Supabase table text_blessings) ---------- */
 const SB = CFG.supabase && CFG.supabase.url && CFG.supabase.key ? { url: CFG.supabase.url.replace(/\/+$/, ""), key: CFG.supabase.key } : null;
-const MAXSEC = 60;
 const sbHead = extra => Object.assign({ apikey: SB.key }, /^eyJ/.test(SB.key) ? { Authorization: "Bearer " + SB.key } : {}, extra || {});
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
-const EXT = { "audio/mp4": "m4a", "audio/webm": "webm", "audio/ogg": "ogg", "audio/mpeg": "mp3", "audio/aac": "aac" };
-const fmtT = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
-const say = (t, ok) => { $("vbMsg").textContent = t; $("vbMsg").className = "msg " + (t ? (ok ? "ok" : "err") : ""); };
+const say = (t, ok) => { $("bMsg").textContent = t; $("bMsg").className = "msg " + (t ? (ok ? "ok" : "err") : ""); };
+const EMOJIS = ["💍","🎉","💛","🥂","🌹","✨","🙏","😊","🎊","💐","👏","🕯️","🤩","💫","🎶","🏠"];
+const STYLES = [["#ffffff","לבן"],["#f6e2b0","זהב"],["#7a1f2b","בורדו"],["#dfe6cc","זית"]];
+let bStyle = 0;
+EMOJIS.forEach(em => { const b = document.createElement("button"); b.type = "button"; b.textContent = em; b.setAttribute("aria-label", "הוספת " + em);
+  b.addEventListener("click", () => { const t = $("bText"); const a = t.selectionStart ?? t.value.length, z = t.selectionEnd ?? a;
+    if (t.value.length + em.length > 600) return; t.value = t.value.slice(0, a) + em + t.value.slice(z); const c = a + em.length; t.focus(); try { t.setSelectionRange(c, c); } catch(_){} upCount(); });
+  $("emo").append(b); });
+STYLES.forEach(([c, n], i) => { const b = document.createElement("button"); b.type = "button"; b.style.background = c; b.setAttribute("role", "radio"); b.setAttribute("aria-label", "כרטיס " + n); b.setAttribute("aria-checked", String(i === 0));
+  b.addEventListener("click", () => { bStyle = i; [...$("bStyles").children].forEach((x, k) => x.getAttribute("role") && x.setAttribute("aria-checked", String(k - 1 === i))); });
+  $("bStyles").append(b); });
+$("bStyles").insertAdjacentHTML("afterbegin", "<span>צבע הכרטיס:</span>");
+function upCount(){ $("bCount").textContent = [...$("bText").value].length; }
+$("bText").addEventListener("input", upCount);
 
-/* recording */
-let rec = null, chunks = [], blob = null, blobType = "", secs = 0, tmr = null, stream = null, pv = null;
-function pickType(){
-  if (!window.MediaRecorder) return null;
-  for (const t of ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"]) if (MediaRecorder.isTypeSupported(t)) return t;
-  return "";
-}
-function setRecUI(state){
-  const live = state === "live";
-  $("micBtn").classList.toggle("live", live);
-  $("micBtn").setAttribute("aria-label", live ? "עצירת ההקלטה" : "התחלת הקלטה");
-  $("preview").classList.toggle("on", state === "done");
-  $("recState").textContent = live ? "מקליטים… לחצו שוב כדי לעצור" : state === "done" ? "ההקלטה מוכנה. אפשר לשמוע לפני השליחה" : "לחצו על המיקרופון כדי להתחיל";
-}
-async function startRec(){
-  say("");
-  const type = pickType();
-  if (type === null || !navigator.mediaDevices?.getUserMedia){ say("הדפדפן הזה לא תומך בהקלטה. נסו לפתוח את הקישור ב-Chrome או ב-Safari.", false); return; }
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
-  catch(e){ say("אין גישה למיקרופון. צריך לאשר הקלטה בדפדפן. אם פתחתם מתוך וואטסאפ, נסו לפתוח ב-Chrome או ב-Safari.", false); return; }
-  chunks = []; blob = null; secs = 0;
-  rec = type ? new MediaRecorder(stream, { mimeType: type, audioBitsPerSecond: 48000 }) : new MediaRecorder(stream);
-  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-  rec.onstop = () => {
-    clearInterval(tmr); stream.getTracks().forEach(t => t.stop());
-    blobType = (rec.mimeType || type || "audio/webm").split(";")[0];
-    blob = new Blob(chunks, { type: blobType });
-    if (pv) URL.revokeObjectURL(pv.src);
-    pv = new Audio(URL.createObjectURL(blob));
-    pv.onended = () => $("pvPlay").textContent = "▶ לשמוע";
-    setRecUI(secs >= 1 ? "done" : "idle");
-    if (secs < 1) say("ההקלטה קצרה מדי. נסו שוב.", false);
-  };
-  rec.start(250);
-  setRecUI("live");
-  tmr = setInterval(() => { secs++; $("recTime").textContent = fmtT(secs) + " / 1:00"; if (secs >= MAXSEC) stopRec(); }, 1000);
-  $("recTime").textContent = "0:00 / 1:00";
-  au.pause();
-}
-function stopRec(){ if (rec && rec.state !== "inactive") rec.stop(); }
-$("micBtn").addEventListener("click", () => (rec && rec.state === "recording") ? stopRec() : startRec());
-$("pvPlay").addEventListener("click", () => { if (!pv) return; if (pv.paused){ au.pause(); pv.play().catch(()=>{}); $("pvPlay").textContent = "❚❚ עצירה"; } else { pv.pause(); $("pvPlay").textContent = "▶ לשמוע"; } });
-$("pvAgain").addEventListener("click", () => { if (pv) pv.pause(); blob = null; setRecUI("idle"); $("recTime").textContent = "0:00 / 1:00"; startRec(); });
-
-/* sending */
 const pageAt = Date.now();
-$("recForm").addEventListener("submit", async e => {
+const clean = (v, n) => v.replace(/[\u0000-\u0008\u000B-\u001F\u007F\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, n);
+$("bForm").addEventListener("submit", async e => {
   e.preventDefault();
-  if ($("vbSite").value){ say("הברכה נשלחה. תודה!", true); return; }
-  const name = $("vbName").value.replace(/[\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, "").trim().slice(0, 40);
-  if (name.length < 2){ say("נא לכתוב שם (לפחות 2 תווים).", false); $("vbName").focus(); return; }
-  if (/(https?:\/\/|www\.|<)/i.test(name)){ say("אי אפשר לכתוב קישורים או קוד בשם.", false); return; }
-  if (!blob){ say("צריך קודם להקליט ברכה.", false); return; }
+  if ($("bSite").value){ say("הברכה נשלחה. תודה!", true); return; }
+  const name = clean($("bName").value, 40).replace(/\s+/g, " ");
+  const message = clean($("bText").value, 600);
+  if (name.length < 2){ say("נא לכתוב שם (לפחות 2 תווים).", false); $("bName").focus(); return; }
+  if (/(https?:|www\.|[<>])/i.test(name)){ say("אי אפשר לכתוב קישורים או קוד בשם.", false); return; }
+  if (message.length < 2){ say("נא לכתוב ברכה.", false); $("bText").focus(); return; }
+  if (/(https?:|www\.)/i.test(message)){ say("אי אפשר לשלוח קישורים בברכה.", false); return; }
   if (!SB){ say("קיר הברכות עוד לא מחובר. נסו שוב בקרוב.", false); return; }
-  if (!recOpen){ say("ההקלטה נסגרה.", false); return; }
+  if (!recOpen){ say("הכתיבה נסגרה.", false); return; }
   if (Date.now() - pageAt < 4000){ say("רק רגע… נסו שוב בעוד כמה שניות.", false); return; }
-  let last = 0; try { last = +localStorage.getItem("vort-voice-last") || 0; } catch(_){}
-  if (Date.now() - last < 120000){ say("אפשר לשלוח ברכה נוספת בעוד שתי דקות.", false); return; }
-  $("vbSend").disabled = true; $("vbSend").textContent = "שולחים…";
+  let last = 0; try { last = +localStorage.getItem("vort-text-last") || 0; } catch(_){}
+  if (Date.now() - last < 60000){ say("אפשר לשלוח ברכה נוספת בעוד דקה.", false); return; }
+  $("bSend").disabled = true; $("bSend").textContent = "שולחים…";
   try {
-    const path = uuid() + "." + (EXT[blobType] || "webm");
-    const up = await fetch(`${SB.url}/storage/v1/object/blessings/${path}`, { method: "POST", headers: sbHead({ "Content-Type": blobType, "x-upsert": "false", "cache-control": "31536000" }), body: blob });
-    if (!up.ok){ await loadSettings(); throw new Error("upload " + up.status); }
-    const ins = await fetch(`${SB.url}/rest/v1/voice_blessings`, { method: "POST", headers: sbHead({ "Content-Type": "application/json", Prefer: "return=minimal" }), body: JSON.stringify({ name, path, mime: blobType, duration: Math.max(1, Math.min(secs, 75)) }) });
-    if (!ins.ok) throw new Error("insert " + ins.status);
-    try { localStorage.setItem("vort-voice-last", Date.now()); } catch(_){}
+    const r = await fetch(`${SB.url}/rest/v1/text_blessings`, { method: "POST", headers: sbHead({ "Content-Type": "application/json", Prefer: "return=minimal" }), body: JSON.stringify({ name, message, style: bStyle }) });
+    if (!r.ok){ await loadSettings(); throw new Error(r.status); }
+    try { localStorage.setItem("vort-text-last", Date.now()); } catch(_){}
     say("הברכה עלתה לקיר! תודה רבה 💛", true);
-    blob = null; setRecUI("idle"); $("recTime").textContent = "0:00 / 1:00";
+    $("bText").value = ""; upCount();
     confetti(120); loadWall();
   } catch(err){ say("השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.", false); }
-  $("vbSend").disabled = false; $("vbSend").textContent = "📣 שליחה לקיר";
+  $("bSend").disabled = false; $("bSend").textContent = "💌 שליחה לקיר";
 });
 
-/* the wall: list + play on tap */
-const player = new Audio(); let playingId = null;
-player.addEventListener("timeupdate", () => { const t = document.querySelector(".tape.on .pr"); if (t && player.duration && isFinite(player.duration)) t.style.width = (player.currentTime / player.duration * 100) + "%"; });
-player.addEventListener("ended", () => markPlaying(null));
-function markPlaying(id){
-  playingId = id;
-  document.querySelectorAll(".tape").forEach(t => { const on = t.dataset.id === id; t.classList.toggle("on", on); t.querySelector(".pl").textContent = on ? "❚❚" : "▶"; if (!on) t.querySelector(".pr").style.width = "0"; });
-}
-let rows = [], forceRender = false, adminPin = "", recOpen = true;
+/* the wall */
+let rows = [], forceRender = false, adminPin = "", recOpen = true, shown = 8, lastKey = "";
 function renderWall(){
-  const box = $("tapes");
+  const box = $("notes");
   $("wallCount").textContent = rows.length ? rows.length + " ברכות" : "";
-  if (!rows.length){ box.innerHTML = '<div class="empty">עוד אין ברכות. מי יהיה הראשון להקליט? 🎙️</div>'; return; }
-  const have = new Set([...box.querySelectorAll(".tape")].map(t => t.dataset.id));
-  if (!forceRender && rows.length === have.size && rows.every(r => have.has(r.id))) return;
-  forceRender = false;
+  $("more").hidden = rows.length <= shown;
+  if (!rows.length){ box.innerHTML = '<div class="empty">עוד אין ברכות. מי יהיה הראשון לכתוב? ✍️</div>'; lastKey = ""; return; }
+  const key = rows.slice(0, shown).map(r => r.id).join() + "|" + shown;
+  if (!forceRender && key === lastKey) return;
+  forceRender = false; lastKey = key;
   box.innerHTML = "";
-  for (const r of rows){
-    const b = document.createElement("button"); b.type = "button"; b.className = "tape"; b.dataset.id = r.id;
-    const pl = document.createElement("span"); pl.className = "pl"; pl.textContent = r.id === playingId ? "❚❚" : "▶"; pl.setAttribute("aria-hidden", "true");
-    const tx = document.createElement("span"); tx.className = "tx";
-    const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = r.name;
-    const mt = document.createElement("span"); mt.className = "mt";
-    let when = ""; try { when = new Date(r.created_at).toLocaleDateString("he-IL", { day: "numeric", month: "numeric", timeZone: "Asia/Jerusalem" }); } catch(_){}
-    mt.textContent = "ברכה של " + fmtT(r.duration || 0) + (when ? " · " + when : "");
-    const pr = document.createElement("span"); pr.className = "pr";
-    tx.append(nm, mt); b.append(pl, tx, pr);
-    b.setAttribute("aria-label", "השמעת הברכה של " + r.name);
-    if (r.id === playingId) b.classList.add("on");
-    const w = document.createElement("div"); w.className = "tw"; w.append(b);
-    if (adminPin){ const d = document.createElement("button"); d.type = "button"; d.className = "del"; d.dataset.id = r.id; d.textContent = "🗑 מחיקה"; d.setAttribute("aria-label", "מחיקת הברכה של " + r.name); w.append(d); }
-    box.append(w);
+  for (const r of rows.slice(0, shown)){
+    const n = document.createElement("article"); n.className = "bnote s" + ((r.style | 0) % 4);
+    const p = document.createElement("p"); p.textContent = r.message;
+    const f = document.createElement("div"); f.className = "sig"; const b = document.createElement("b"); b.textContent = r.name;
+    const d = document.createElement("span");
+    try { d.textContent = new Date(r.created_at).toLocaleDateString("he-IL", { day: "numeric", month: "numeric", timeZone: "Asia/Jerusalem" }); } catch(_){}
+    f.append(b, d); n.append(p, f);
+    if (adminPin){ const x = document.createElement("button"); x.type = "button"; x.className = "del"; x.dataset.id = r.id; x.textContent = "🗑 מחיקה"; x.setAttribute("aria-label", "מחיקת הברכה של " + r.name); n.append(x); f.style.paddingInlineEnd = "0"; f.style.marginBottom = "38px"; }
+    box.append(n);
   }
 }
-$("tapes").addEventListener("click", e => {
-  const d = e.target.closest(".del"); if (d){ delBlessing(d.dataset.id); return; }
-  const b = e.target.closest(".tape"); if (!b || !SB) return;
-  const r = rows.find(x => x.id === b.dataset.id); if (!r) return;
-  if (playingId === r.id){ if (player.paused){ player.play().catch(()=>{}); b.querySelector(".pl").textContent = "❚❚"; } else { player.pause(); b.querySelector(".pl").textContent = "▶"; } return; }
-  au.pause(); if (pv) pv.pause();
-  if (!/^[0-9a-f-]{36}\.(m4a|webm|ogg|mp3|aac)$/.test(r.path)) return;
-  player.src = `${SB.url}/storage/v1/object/public/blessings/${r.path}`;
-  markPlaying(r.id);
-  player.play().catch(() => { markPlaying(null); say("לא הצלחנו להשמיע את הברכה במכשיר הזה.", false); });
-});
+$("notes").addEventListener("click", e => { const d = e.target.closest(".del"); if (d) delBlessing(d.dataset.id); });
+$("more").addEventListener("click", () => { shown += 8; renderWall(); });
 let loadingWall = false;
 async function loadWall(){
-  if (!SB){ $("tapes").innerHTML = '<div class="empty">קיר הברכות יתחבר בקרוב.</div>'; $("micBtn").disabled = false; return; }
+  if (!SB){ $("notes").innerHTML = '<div class="empty">קיר הברכות יתחבר בקרוב.</div>'; return; }
   if (loadingWall) return; loadingWall = true;
   try {
-    const r = await fetch(`${SB.url}/rest/v1/voice_blessings?select=id,name,path,duration,created_at&order=created_at.desc&limit=300`, { headers: sbHead() });
+    const r = await fetch(`${SB.url}/rest/v1/text_blessings?select=id,name,message,style,created_at&order=created_at.desc&limit=500`, { headers: sbHead() });
     if (!r.ok) throw new Error(r.status);
-    rows = (await r.json()).filter(x => x && typeof x.name === "string" && typeof x.path === "string");
+    rows = (await r.json()).filter(x => x && typeof x.name === "string" && typeof x.message === "string");
     renderWall();
-  } catch(e){ if (!rows.length) $("tapes").innerHTML = '<div class="empty">לא הצלחנו לטעון את הברכות. ננסה שוב בעוד רגע…</div>'; }
+  } catch(e){ if (!rows.length) $("notes").innerHTML = '<div class="empty">לא הצלחנו לטעון את הברכות. ננסה שוב בעוד רגע…</div>'; }
   loadingWall = false;
 }
 /* settings: is recording open? (enforced by the server too) */
 function applyRecOpen(){
   $("recClosed").hidden = recOpen; $("recOpen").hidden = !recOpen;
-  if (!recOpen) stopRec();
-  if (adminPin){ $("recToggle").textContent = recOpen ? "סגירת ההקלטה" : "פתיחת ההקלטה"; $("adminState").textContent = recOpen ? "ההקלטה פתוחה: אפשר להקליט ברכות חדשות." : "ההקלטה סגורה: אי אפשר להקליט ברכות חדשות."; }
+  if (adminPin){ $("recToggle").textContent = recOpen ? "סגירת הכתיבה" : "פתיחת הכתיבה"; $("adminState").textContent = recOpen ? "הכתיבה פתוחה: אפשר לשלוח ברכות חדשות." : "הכתיבה סגורה: אי אפשר לשלוח ברכות חדשות."; }
 }
 async function loadSettings(){
   if (!SB) return;
@@ -868,8 +814,7 @@ async function adminLogin(pin){
 async function delBlessing(id){
   const r0 = rows.find(x => x.id === id); if (!r0 || !adminPin) return;
   if (!window.confirm("למחוק את הברכה של " + r0.name + "?")) return;
-  if (playingId === id){ player.pause(); markPlaying(null); }
-  try { const r = await rpc("admin_delete_blessing", { pin: adminPin, bid: id });
+  try { const r = await rpc("admin_delete_text_blessing", { pin: adminPin, bid: id });
         if (!r.ok) throw new Error(r.status);
         rows = rows.filter(x => x.id !== id); forceRender = true; renderWall(); aSay("הברכה נמחקה.", true); }
   catch(_){ aSay("המחיקה לא הצליחה.", false); }
@@ -880,7 +825,7 @@ $("adminOut").addEventListener("click", () => { setAdmin(""); $("adminPin").valu
 $("recToggle").addEventListener("click", async () => {
   try { const r = await rpc("admin_set_recording", { pin: adminPin, open: !recOpen });
         if (!r.ok) throw new Error(r.status);
-        recOpen = (await r.json()) === true; applyRecOpen(); aSay(recOpen ? "ההקלטה נפתחה." : "ההקלטה נסגרה.", true); }
+        recOpen = (await r.json()) === true; applyRecOpen(); aSay(recOpen ? "הכתיבה נפתחה." : "הכתיבה נסגרה.", true); }
   catch(_){ aSay("השינוי לא הצליח.", false); }
 });
 function checkAdminHash(){
